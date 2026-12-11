@@ -54,7 +54,7 @@
   <text x="268" y="158" class="topic">/uav/ref</text>
   <path class="w" d="M580 168 H642" marker-end="url(#a)"/>
   <path class="w" d="M820 168 H882" marker-end="url(#a)"/>
-  <text x="586" y="234" class="topic">/mavros/setpoint_position/local</text>
+  <text x="586" y="116" class="topic">/mavros/setpoint_position/local</text>
   <path class="f" d="M735 206 V250 H145 V224" marker-end="url(#c)"/>
   <text x="300" y="244" class="topic">/mavros/local_position/pose  (feedback to waypoint switching)</text>
 

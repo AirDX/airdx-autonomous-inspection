@@ -28,6 +28,25 @@ Built at **AIRDX Technologies**, a company I founded, funded and led. I hired a 
 
 The figure is a kinematic replay of the waypoint-switching logic with assumed vehicle limits. It shows the shape of the route, not flight data. Regenerate it with `python3 tools/plot_route.py`.
 
+## Gallery
+
+Screenshots from the team's development runs. The first four come from the ROS Noetic and Gazebo 11 stack in this repository; the last two from the later ROS 2 / Gazebo Sim LiDAR work.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/gazebo_md80_drone_lidar.jpg" alt="Gazebo 11: hexacopter with a 2D LiDAR beside an MD-80 class aircraft"><br><sub><b>Gazebo 11:</b> inspection drone with a 2D LiDAR (blue fan) beside an MD-80 class aircraft.</sub></td>
+<td width="50%"><img src="docs/gallery/rviz_inspection_pointcloud.jpg" alt="RViz: LiDAR point cloud of the aircraft with inspection.rviz"><br><sub><b>RViz, May 2023:</b> the aircraft rebuilt from <code>/lidar/pointcloud</code> with this repo's <code>inspection.rviz</code>, OctoMap cells on <code>/occupied_cells_vis_array</code>.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/gazebo_a320_world.jpg" alt="Gazebo 11: A320 inspection world"><br><sub><b>Gazebo 11, 2023:</b> the A320 inspection world.</sub></td>
+<td><img src="docs/gallery/dashboard_a320_frames.jpg" alt="Inspection dashboard showing an A320 with fuselage frame stations"><br><sub><b>Inspection dashboard:</b> A320 model loaded in the browser, with fuselage frame stations drawn on the surface.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/fastlio_mapping_a320.jpg" alt="Gazebo Sim and RViz2: FAST-LIO map of an A320 with the drone trajectory"><br><sub><b>Gazebo Sim + RViz2, Jul 2024:</b> LiDAR–inertial odometry (FAST-LIO) maps the aircraft while the drone flies; the blue tube is its estimated trajectory.</sub></td>
+<td><img src="docs/gallery/gazebo_sim_wing_scan.jpg" alt="Gazebo Sim and Foxglove: live LiDAR scan under the wing"><br><sub><b>Gazebo Sim + Foxglove, Jun 2024:</b> live 3D LiDAR scan as the drone passes under the wing and engine (photo of the screen).</sub></td>
+</tr>
+</table>
+
 ## Run it
 
 **Simulation** (Ubuntu 20.04, ROS Noetic, PX4 or ArduPilot SITL, Gazebo 11)
@@ -51,7 +70,7 @@ Then load an aircraft `.obj`, the camera poses `.json` and the photos with the f
 
 - **Aircraft 3D models** (A320, A321, MD-80). The worlds expect them under `models/` (for example `model://A320/A320.stl`). They are kept out until their licenses are confirmed.
 - **DX1 drone CAD and the Vulcan G401 meshes.** These are AIRDX hardware designs. The SDF files are included; the meshes are not.
-- **Inspection photos and client data.**
+- **Inspection photos and client data.** The gallery shows simulation screenshots only.
 
 ## Team
 
