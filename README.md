@@ -30,7 +30,7 @@ The figure is a kinematic replay of the waypoint-switching logic with assumed ve
 
 ## Gallery
 
-Screenshots from the team's development runs. The first four come from the ROS Noetic and Gazebo 11 stack in this repository; the last two from the later ROS 2 / Gazebo Sim LiDAR work.
+Screenshots from the team's development runs. The first four come from the ROS Noetic and Gazebo 11 stack in this repository. The last two come from the later ROS 2 / Gazebo Sim work on LiDAR–inertial odometry (LIO), which uses the open-source FAST-LIO and Point-LIO algorithms from the HKU MARS Lab with AIRDX's Unitree L1 LiDAR on the DX1-mini. That integration is not in this repository yet; the upstream code AIRDX builds on is kept as forks: [AirDX/point_lio_ros2](https://github.com/AirDX/point_lio_ros2) (Daniel Florea's ROS 2 port of Point-LIO) and [AirDX/unilidar_sdk](https://github.com/AirDX/unilidar_sdk) (Unitree's L1 driver).
 
 <table>
 <tr>
@@ -78,9 +78,10 @@ Then load an aircraft `.obj`, the camera poses `.json` and the photos with the f
 |---|---|
 | **Mario J. Cervantes** | Founder and CEO of AIRDX. Conceived the product, funded it, hired and led the team, set the requirements, and worked on the code with the developers. Wrote the perception setup notes. |
 | **Noé S. Sánchez** | ROS and Gazebo simulation: guidance and offboard nodes, worlds, drone models, dashboard |
-| **Jorge Askur** | Inspection dashboard |
+| **Jorge Askur** | Inspection dashboard; first LiDAR–inertial odometry (FAST-LIO) runs in Gazebo Sim |
+| **Jorge López** | Point-LIO with the Unitree L1 LiDAR on the DX1-mini |
 | **Farid Roldán** | ROS inspection stack |
-| **Luis Caramos** | CAD model of the DX1-mini |
+| **Luis Ramos** | CAD model of the DX1-mini |
 
 This is a cleaned public copy. The full commit history, which credits each developer for the parts they integrated, stays in AIRDX's private repositories.
 
