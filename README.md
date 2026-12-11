@@ -77,10 +77,10 @@ Then load an aircraft `.obj`, the camera poses `.json` and the photos with the f
 | | Role |
 |---|---|
 | **Mario J. Cervantes** | Founder and CEO of AIRDX. Conceived the product, funded it, hired and led the team, set the requirements, and worked on the code with the developers. Wrote the perception setup notes. |
-| **Noé S. Sánchez** | ROS and Gazebo simulation: guidance and offboard nodes, worlds, drone models, dashboard |
-| **Jorge Askur** | Inspection dashboard; first LiDAR–inertial odometry (FAST-LIO) runs in Gazebo Sim |
-| **Jorge López** | Point-LIO with the Unitree L1 LiDAR on the DX1-mini |
-| **Farid Roldán** | ROS inspection stack |
+| **Noé S. Sánchez / Mario J. Cervantes** | ROS and Gazebo simulation: guidance and offboard nodes, worlds, drone models, dashboard |
+| **Jorge Askur / Mario J. Cervantes** | Inspection dashboard; first LiDAR–inertial odometry (FAST-LIO) runs in Gazebo Sim |
+| **Jorge López / Mario J. Cervantes** | Point-LIO with the Unitree L1 LiDAR on the DX1-mini |
+| **Farid Roldán** | ROS inspection stack, in the early stage when the company was called DAEREO |
 | **Luis Ramos** | CAD model of the DX1-mini |
 
 This is a cleaned public copy. The full commit history, which credits each developer for the parts they integrated, stays in AIRDX's private repositories.
