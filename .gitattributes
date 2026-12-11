@@ -1,0 +1,2 @@
+*.jinja linguist-detectable=false
+*.world linguist-detectable=false
