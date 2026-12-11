@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <!--  Simple reset to delete the margins  -->
+  <style>
+    body { margin: 0; }
+    canvas { width: 100%; height: 100% }
+  </style>
+  <!--  Three.js CDN  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@v0.163.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.163.0/examples/jsm/"
+    }
+  }
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><img id ="logo" src="logo.jpeg" alt="Logo"></li>
+      </ul>
+    </nav>
+    <div id="nav-title">
+      <h1>Inspection Dashboard</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="viz-container">
+      <div class="viz-controls" id ="nav_inner">
+        <div id="Previz">
+          <input id="file_upload" type="file" multiple>
+        </div>
+        <div id="Inviz" style="display: none;">
+          <button id="toggle_view">Toggle view</button>
+          <button id="next_photo">Next photo</button>
+          <button id="prev_photo">Prev photo</button>
+          <p id="current_photo">Photo 1</p>
+          <p id="current_view_mode">Current controls: orbit</p>
+          <p id="loading_placeholder">Loading models...</p>
+        </div>
+      </div>
+      <canvas id="viz"></canvas>
+    </div>
+  
+    <div class="images-container">
+      <h2 class="image-title">Images</h2>
+      <div class="searchbar">
+        <input type="text" name="query" placeholder=" Search for images"/> 
+        <button><img src="lupa.png" alt="Search" onclick=""></button>
+      </div>
+      <div class="images">
+        <div class="image"><img src="placeholder.png" alt="Image 1">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 2">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 3">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 4">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 5">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 6">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 7">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 8">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 9">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 10">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 11">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 12">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 13">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 14">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 15">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 16">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 2">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 3">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 4">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 5">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 6">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 7">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 8">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 9">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 10">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 11">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 12">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 13">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 14">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 15">id</div>
+        <div class="image"><img src="placeholder.png" alt="Image 16">id</div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 - AirDX</p>
+  </footer>
+  <script type="module" src="loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+
+    <model name="MD80">
+        <!-- Give the base link a unique name -->
+        <link name="fuselage">
+      
+          <!-- Offset the base by half the lenght of the cylinder -->
+          <pose>0 0 0.1774 0 0 0</pose>
+          <collision name="fuselage_collision">
+            <geometry>
+              <cylinder>
+                <!-- Radius and length provided by Velodyne -->
+                <radius>.0140</radius>
+                <length>.1774</length>
+              </cylinder>
+            </geometry>
+          </collision>
+      
+          <!-- The visual is mostly a copy of the collision -->
+          <visual name="fuselage_visual">
+            <geometry>
+              <cylinder>
+                <radius>.0140</radius>
+                <length>.1774</length>
+              </cylinder>
+            </geometry>
+          </visual>
+        </link>
+      
+    </model>
+
+
+  <world name="default">
+    <!-- A global light source -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- A ground plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+  </world>
+</sdf>

@@ -1,0 +1,6 @@
+<launch>
+  <node name="ref_pub" pkg="inspection_master" type="path_ref.py" output="screen" />
+  <node name="ref_offb_node" pkg="inspection_master" type="ref_offb_node" output="screen" />
+</launch>
+
+

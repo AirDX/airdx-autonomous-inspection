@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2A900"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CC3E8"/></marker>
+    <style>
+      .bg{fill:#07111D}
+      .box{fill:#0E1E30;stroke:#2B4560;stroke-width:1.5}
+      .own{fill:#132A42;stroke:#F2A900;stroke-width:1.8}
+      .ext{fill:#0B1826;stroke:#3A5878;stroke-width:1.2;stroke-dasharray:5 4}
+      .t{fill:#EAF1F8;font-size:15px;font-weight:700}
+      .s{fill:#9FB4C8;font-size:12px}
+      .topic{fill:#4CC3E8;font-size:11.5px;font-family:Menlo, Consolas, monospace}
+      .lane{fill:#8FA3B8;font-size:12px;font-weight:700;letter-spacing:.5px}
+      .w{stroke:#F2A900;stroke-width:2;fill:none}
+      .f{stroke:#4CC3E8;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+      .sep{stroke:#1B2D42;stroke-width:1}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="640" rx="10"/>
+  <text x="30" y="40" fill="#EAF1F8" font-size="20" font-weight="700">AIRDX autonomous aircraft inspection: software architecture</text>
+  <text x="30" y="62" class="s">Solid amber border: AIRDX code in this repository.  Dashed: open-source components it builds on.</text>
+
+  <!-- lanes -->
+  <text x="30" y="104" class="lane">GUIDANCE AND CONTROL</text>
+  <line class="sep" x1="30" y1="270" x2="1170" y2="270"/>
+  <text x="30" y="296" class="lane">PERCEPTION AND MAPPING</text>
+  <line class="sep" x1="30" y1="470" x2="1170" y2="470"/>
+  <text x="30" y="496" class="lane">POST-FLIGHT REVIEW</text>
+
+  <!-- guidance row -->
+  <rect class="own" x="30" y="120" width="230" height="96" rx="8"/>
+  <text x="46" y="148" class="t">path_ref.py</text>
+  <text x="46" y="170" class="s">14 inspection waypoints</text>
+  <text x="46" y="188" class="s">1 m acceptance, 1 s hold, loops</text>
+  <text x="46" y="206" class="s">Python, 100 Hz</text>
+
+  <rect class="own" x="330" y="120" width="250" height="96" rx="8"/>
+  <text x="346" y="148" class="t">ref_offboard_control</text>
+  <text x="346" y="170" class="s">C++ node, 20 Hz setpoint stream</text>
+  <text x="346" y="188" class="s">requests OFFBOARD mode and arming</text>
+  <text x="346" y="206" class="s">(based on the PX4 offboard example)</text>
+
+  <rect class="ext" x="650" y="130" width="170" height="76" rx="8"/>
+  <text x="666" y="160" class="t">MAVROS</text>
+  <text x="666" y="182" class="s">ROS ↔ MAVLink bridge</text>
+
+  <rect class="ext" x="890" y="120" width="280" height="96" rx="8"/>
+  <text x="906" y="148" class="t">Autopilot SITL + Gazebo 11</text>
+  <text x="906" y="170" class="s">PX4 SITL (launch files)</text>
+  <text x="906" y="188" class="s">ArduPilot SITL (Dockerfile)</text>
+  <text x="906" y="206" class="s">Vulcan G401 or Iris, aircraft world</text>
+
+  <path class="w" d="M260 168 H322" marker-end="url(#a)"/>
+  <text x="268" y="158" class="topic">/uav/ref</text>
+  <path class="w" d="M580 168 H642" marker-end="url(#a)"/>
+  <path class="w" d="M820 168 H882" marker-end="url(#a)"/>
+  <text x="586" y="234" class="topic">/mavros/setpoint_position/local</text>
+  <path class="f" d="M735 206 V250 H145 V224" marker-end="url(#c)"/>
+  <text x="300" y="244" class="topic">/mavros/local_position/pose  (feedback to waypoint switching)</text>
+
+  <!-- perception row -->
+  <rect class="ext" x="30" y="312" width="200" height="68" rx="8"/>
+  <text x="46" y="340" class="t">Camera</text>
+  <text x="46" y="362" class="s">ZED 2 stereo or webcam</text>
+
+  <rect class="own" x="300" y="312" width="230" height="68" rx="8"/>
+  <text x="316" y="340" class="t">image_publisher.py</text>
+  <text x="316" y="362" class="s">OpenCV → ROS Image, 10 Hz</text>
+
+  <rect class="ext" x="600" y="312" width="230" height="68" rx="8"/>
+  <text x="616" y="340" class="t">YOLOv7 ROS node</text>
+  <text x="616" y="362" class="s">object detection, RViz overlay</text>
+
+  <path class="w" d="M230 346 H292" marker-end="url(#a)"/>
+  <path class="w" d="M530 346 H592" marker-end="url(#a)"/>
+  <text x="536" y="336" class="topic">/webcam</text>
+
+  <rect class="ext" x="30" y="396" width="200" height="60" rx="8"/>
+  <text x="46" y="422" class="t">2D LiDAR (sim)</text>
+  <text x="46" y="442" class="s">Gazebo ray sensor</text>
+
+  <rect class="own" x="300" y="396" width="230" height="60" rx="8"/>
+  <text x="316" y="422" class="t">laserscan_pointcloud.py</text>
+  <text x="316" y="442" class="s">LaserScan → PointCloud2</text>
+
+  <rect class="ext" x="600" y="396" width="230" height="60" rx="8"/>
+  <text x="616" y="422" class="t">OctoMap server</text>
+  <text x="616" y="442" class="s">3D occupancy map (AIRDX fork)</text>
+
+  <path class="w" d="M230 426 H292" marker-end="url(#a)"/>
+  <path class="w" d="M530 426 H592" marker-end="url(#a)"/>
+  <text x="904" y="408" class="topic">/iris/ray_scan → /laserPointCloud</text>
+  <text x="904" y="346" class="topic">transforms.cpp: map → base_link TF</text>
+
+  <!-- review row -->
+  <rect class="ext" x="30" y="512" width="300" height="96" rx="8"/>
+  <text x="46" y="540" class="t">Inspection flight output</text>
+  <text x="46" y="562" class="s">photos + camera poses (JSON)</text>
+  <text x="46" y="580" class="s">+ aircraft surface model (OBJ)</text>
+
+  <rect class="own" x="400" y="512" width="430" height="96" rx="8"/>
+  <text x="416" y="540" class="t">InspectionDashboard</text>
+  <text x="416" y="562" class="s">three.js 3D viewer served by Express:</text>
+  <text x="416" y="580" class="s">marks each photo's camera position on the aircraft,</text>
+  <text x="416" y="598" class="s">overlays A320 fuselage frame stations, steps photos</text>
+
+  <path class="w" d="M330 560 H392" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,223 @@
+/* Path: public/styles.css */
+/* Global */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    --airdxblue:#055BA6;
+    --airdxlightblue:#96B9D9;
+    --airdxdarkblue:#0B508C;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0 1px 8px #ddd;
+    height: 10vh;
+}
+
+
+#nav-title {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    z-index: 0;
+}
+
+#nav-title h1 {
+    text-decoration: none;
+    color: var(--airdxblue);
+    text-align: center;
+}
+header li {
+    list-style: none;
+    display: inline-block;
+    margin-right: auto;
+    margin-left: auto;
+    z-index: 1;
+}
+
+#logo {
+    width: 250px;
+    height: 150px;
+    margin-right: 20px;
+}  
+
+/* Main */
+.container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    overflow: hidden; /* Add this line to prevent container overflow */
+}
+.viz-container {
+    display: flex;
+    flex: 10;
+    background-color: var(--airdxlightblue);
+    height: 100%;
+    overflow: hidden; /* Add this line to enable scrolling within the container */
+    position: relative; /* Add this line to make the viz-container a positioned element */
+    justify-content: flex-end;
+}
+
+.viz-container canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    position: absolute; /* Add this line to make the canvas a positioned element */
+    z-index: 0; /* Add this line to make the canvas a positioned element */
+    display: inline-flex;
+}
+
+.viz-controls {
+    object-fit: fill;
+    position: absolute;
+    z-index: 1;
+    text-align: right;
+    color: white;
+    display: inline-block;
+    padding-right: 5px;
+    padding-top: 5px;
+}
+
+.viz-controls button {
+    background-color: var(--airdxblue);
+    color: white;
+    border: none;
+    padding: 5px;
+    margin: 2.5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#file_upload {
+    background-color: var(--airdxblue);
+    color: white;
+    border: none;
+    padding: 5px;
+    margin: 2.5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.viz-controls button:hover {
+    background-color: var(--airdxdarkblue);
+}
+
+.images-container {
+    display: flex;
+    flex: 3.5;
+    background-color: var(--airdxblue);
+    height: 100%;
+    flex-direction: column;
+}
+
+.images-container .image-title {
+    color: white;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding: 5%;
+    padding-left: 2.5%;
+    padding-bottom: 2.5%;
+}
+
+.images-container .searchbar {
+    display: flex;
+    background-color: var(--airdxblue);
+    color: white;
+    align-items: left;
+    justify-content: left;
+    flex: 1;
+    padding-left: 2.5%;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    flex-direction: row;
+}
+
+.images-container .searchbar input[type="text"] {
+    height: 100%;
+    border: none;
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+    flex: 10;
+    color: black;
+    font-size: large;
+    padding-left: 2.5%;
+}
+
+.images-container .searchbar input[type="text"]:focus {
+    outline: none;
+}
+
+.images-container .searchbar button {
+    background-color: var(--airdxlightblue);
+    color: var(--airdxblue);
+    border: none;
+    height: 100%;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+    flex: 1;
+}
+
+.images-container .searchbar button:hover {
+    background-color: var(--airdxblue);
+    color: white;
+    cursor: pointer;
+}
+
+.images-container .searchbar img
+{
+    width: 25px;
+    height: 25px;
+    padding: 5px;
+}
+
+.images-container .images {
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+    align-items: center;
+    padding: 10px;
+    overflow: auto; /* Add this line to enable scrolling within the container */
+    flex:15;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Responsive grid */
+    grid-gap: 10px;
+    overflow-y: auto; /* Enable scrolling if needed */
+    align-content: top; /* Align items to the end (bottom) */
+    flex-direction: column;
+    padding-left: 2.5%;
+}
+
+.images-container .images .image {
+    background-color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.images-container .images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--airdxblue);
+    color: white;
+    //height: 50px;
+    height: 5vh;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+}

@@ -1,0 +1,14 @@
+<model>
+  <name>A320</name>
+  <link>
+    <name>base_link</name>
+    <visual name='visual'>
+      <geometry>
+        <mesh>
+          <uri>model://A320/A320.obj</uri>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+</model>
+
